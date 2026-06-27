@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Workspace — Tasks</title>
+    <meta name="description" content="A professional, minimalist monochrome task management dashboard.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Style Sheet -->
+    <link rel="stylesheet" href="styles.css">
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <main class="app-container">
+        <!-- Sidebar: Stats & Workspace Dashboard -->
+        <aside class="stats-panel glass-card">
+            <div class="panel-header">
+                <div class="logo">
+                    <i data-lucide="check-square" class="logo-icon"></i>
+                    <h1>Tasks</h1>
+                </div>
+            </div>
+
+            <!-- Sleek Linear Progress Bar -->
+            <div class="progress-section">
+                <div class="progress-meta">
+                    <span class="progress-label">Task Completion</span>
+                    <span id="progress-percent" class="progress-percent">0%</span>
+                </div>
+                <div class="progress-bar-container">
+                    <div id="progress-bar-fill" class="progress-bar-fill"></div>
+                </div>
+            </div>
+
+            <!-- Dashboard Stats List -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon-wrapper">
+                        <i data-lucide="clipboard-list"></i>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="stat-total">0</span>
+                        <span class="stat-title">Total</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon-wrapper">
+                        <i data-lucide="clock"></i>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="stat-active">0</span>
+                        <span class="stat-title">Active</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon-wrapper">
+                        <i data-lucide="check-circle-2"></i>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="stat-completed">0</span>
+                        <span class="stat-title">Completed</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Categories Breakdown -->
+            <div class="categories-breakdown">
+                <h3>Categories</h3>
+                <div class="category-stats-list" id="category-stats-list">
+                    <!-- Dynamic Category Stats injected here -->
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Panel: Tasks List & Add Controls -->
+        <section class="main-panel glass-card">
+            <!-- Header Search and Theme -->
+            <header class="main-header">
+                <div class="header-search">
+                    <i data-lucide="search" class="search-icon"></i>
+                    <input type="text" id="search-input" placeholder="Search tasks or categories..." autocomplete="off">
+                </div>
+                <div class="theme-toggle-wrapper">
+                    <button id="theme-toggle" class="icon-btn" aria-label="Toggle Theme">
+                        <i data-lucide="sun" class="sun-icon"></i>
+                        <i data-lucide="moon" class="moon-icon"></i>
+                    </button>
+                </div>
+            </header>
+
+            <!-- New Task Creator Form -->
+            <form id="new-task-form" class="task-form-container">
+                <div class="form-input-row">
+                    <input type="text" id="task-title-input" placeholder="What needs to be done?" required maxlength="120">
+                    <button type="submit" class="submit-task-btn" aria-label="Add Task">
+                        <i data-lucide="plus"></i>
+                        <span>Add</span>
+                    </button>
+                </div>
+
+                <div class="form-meta-row">
+                    <!-- Category Selection -->
+                    <div class="meta-item">
+                        <label for="task-category-select"><i data-lucide="tag"></i> Category</label>
+                        <select id="task-category-select">
+                            <option value="Personal">Personal</option>
+                            <option value="Work" selected>Work</option>
+                            <option value="Shopping">Shopping</option>
+                            <option value="Health">Health</option>
+                            <option value="Finance">Finance</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <!-- Priority Selection -->
+                    <div class="meta-item">
+                        <label><i data-lucide="alert-circle"></i> Priority</label>
+                        <div class="priority-selector">
+                            <input type="radio" name="priority" id="prio-low" value="Low">
+                            <label for="prio-low" class="prio-badge low">Low</label>
+
+                            <input type="radio" name="priority" id="prio-medium" value="Medium" checked>
+                            <label for="prio-medium" class="prio-badge medium">Medium</label>
+
+                            <input type="radio" name="priority" id="prio-high" value="High">
+                            <label for="prio-high" class="prio-badge high">High</label>
+                        </div>
+                    </div>
+
+                    <!-- Due Date Selection -->
+                    <div class="meta-item">
+                        <label for="task-date-input"><i data-lucide="calendar"></i> Due Date</label>
+                        <input type="date" id="task-date-input">
+                    </div>
+                </div>
+            </form>
+
+            <!-- Filters & Sorting Control Bar -->
+            <div class="controls-bar">
+                <!-- Status Filter Pills -->
+                <div class="filter-pills" id="status-filters">
+                    <button class="filter-pill active" data-filter="all">All</button>
+                    <button class="filter-pill" data-filter="active">Active</button>
+                    <button class="filter-pill" data-filter="completed">Completed</button>
+                </div>
+
+                <!-- Sort & Category Controls -->
+                <div class="controls-right">
+                    <div class="dropdown-wrapper">
+                        <select id="category-filter" class="select-control">
+                            <option value="all">All Categories</option>
+                            <option value="Personal">Personal</option>
+                            <option value="Work">Work</option>
+                            <option value="Shopping">Shopping</option>
+                            <option value="Health">Health</option>
+                            <option value="Finance">Finance</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="dropdown-wrapper">
+                        <select id="sort-select" class="select-control">
+                            <option value="date-desc">Newest First</option>
+                            <option value="date-asc">Oldest First</option>
+                            <option value="due-date">Due Date</option>
+                            <option value="priority-desc">Highest Priority</option>
+                        </select>
+                    </div>
+
+                    <button id="clear-completed-btn" class="text-btn text-danger">
+                        <i data-lucide="trash-2"></i>
+                        <span>Clear Completed</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Tasks Container -->
+            <div class="task-list-wrapper">
+                <ul id="task-list" class="task-list">
+                    <!-- Tasks injected dynamically -->
+                </ul>
+
+                <!-- Empty State -->
+                <div id="empty-state" class="empty-state">
+                    <div class="empty-icon-wrapper">
+                        <i data-lucide="clipboard" class="empty-icon"></i>
+                    </div>
+                    <h2>No tasks found</h2>
+                    <p>Change your filter criteria or add a new task to begin.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js" defer></script>
+</body>
+</html>
